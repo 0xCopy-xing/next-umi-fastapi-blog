@@ -1,0 +1,11 @@
+{
+  "title": "Kohcha Memorial Archive",
+  "subtitle": "Sign in to the admin console",
+  "username": "Username",
+  "password": "Password",
+  "login": "Sign in",
+  "loggingIn": "Signing in...",
+  "loginSuccess": "Signed in",
+  "errorRequired": "Please enter username and password",
+  "errorAuth": "Invalid username or password"
+}

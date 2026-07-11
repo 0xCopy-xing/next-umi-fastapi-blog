@@ -1,0 +1,9 @@
+{
+  "title": "태그 관리",
+  "create": "새 태그",
+  "edit": "태그 편집",
+  "name": "이름",
+  "articleCount": "글 수",
+  "placeholder": "태그 이름 입력",
+  "add": "추가"
+}

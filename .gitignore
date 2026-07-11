@@ -1,0 +1,32 @@
+# dependencies
+node_modules/
+
+# build output
+.next/
+dist/
+build/
+out/
+src/.umi/
+src/.umi-production/
+admin-umi/src/.umi/
+admin-umi/src/.umi-production/
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+
+# local config
+.env
+.env.local
+.env.*.local
+
+# logs and cache
+.local-logs/
+*.log
+.turbo/
+.cache/
+
+# system files
+.DS_Store
+Thumbs.db

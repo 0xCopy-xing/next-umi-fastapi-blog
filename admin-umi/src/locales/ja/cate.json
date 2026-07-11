@@ -1,0 +1,18 @@
+{
+  "title": "カテゴリ管理",
+  "create": "カテゴリを作成",
+  "edit": "カテゴリを編集",
+  "name": "名称",
+  "icon": "アイコン",
+  "url": "リンク",
+  "mark": "識別子",
+  "order": "並び順",
+  "type": "種類",
+  "cate": "カテゴリ",
+  "nav": "ナビゲーション",
+  "enabled": "有効",
+  "pinned": "固定",
+  "articleCount": "記事数",
+  "saveOrder": "並び順を保存",
+  "cannotMovePinned": "固定項目は先頭に表示されます"
+}

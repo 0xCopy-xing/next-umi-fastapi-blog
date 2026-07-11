@@ -1,0 +1,18 @@
+{
+  "home": "홈",
+  "articles": "글",
+  "quick": "퀵",
+  "categories": "카테고리",
+  "tags": "태그",
+  "about": "소개",
+  "archive": "아카이브",
+  "language": "언어",
+  "theme": "테마",
+  "menu": "메뉴",
+  "mainNavigation": "주요 내비게이션",
+  "navigation": "내비게이션",
+  "openMenu": "메뉴 열기",
+  "closeMenu": "메뉴 닫기",
+  "switchLanguage": "언어 전환",
+  "switchTheme": "테마 전환"
+}

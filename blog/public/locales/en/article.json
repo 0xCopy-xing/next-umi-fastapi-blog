@@ -1,0 +1,14 @@
+{
+  "title": "Article",
+  "label": "Article",
+  "coverAlt": "Article cover",
+  "noDesc": "No description yet",
+  "views": "Views",
+  "comments": "Comments",
+  "category": "Category",
+  "tags": "Tags",
+  "relatedPosts": "Related Posts",
+  "pinnedPosts": "Pinned Articles",
+  "hotPosts": "Popular Articles",
+  "tableOfContents": "Table of Contents"
+}

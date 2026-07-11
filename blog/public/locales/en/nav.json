@@ -1,0 +1,18 @@
+{
+  "home": "Home",
+  "articles": "Articles",
+  "quick": "Quick",
+  "categories": "Categories",
+  "tags": "Tags",
+  "about": "About",
+  "archive": "Archive",
+  "language": "Language",
+  "theme": "Theme",
+  "menu": "Menu",
+  "mainNavigation": "Main navigation",
+  "navigation": "Navigation",
+  "openMenu": "Open menu",
+  "closeMenu": "Close menu",
+  "switchLanguage": "Switch language",
+  "switchTheme": "Switch theme"
+}

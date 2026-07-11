@@ -1,0 +1,18 @@
+{
+  "home": "ホーム",
+  "articles": "記事",
+  "quick": "短い記録",
+  "categories": "カテゴリ",
+  "tags": "タグ",
+  "about": "この場所について",
+  "archive": "アーカイブ",
+  "language": "言語",
+  "theme": "テーマ",
+  "menu": "メニュー",
+  "mainNavigation": "メインナビゲーション",
+  "navigation": "ナビゲーション",
+  "openMenu": "メニューを開く",
+  "closeMenu": "メニューを閉じる",
+  "switchLanguage": "言語を切り替える",
+  "switchTheme": "テーマを切り替える"
+}

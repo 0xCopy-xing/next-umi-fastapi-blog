@@ -1,0 +1,14 @@
+{
+  "title": "글 상세",
+  "label": "글",
+  "coverAlt": "글 표지",
+  "noDesc": "아직 설명이 없습니다",
+  "views": "조회",
+  "comments": "댓글",
+  "category": "카테고리",
+  "tags": "태그",
+  "relatedPosts": "관련 글",
+  "pinnedPosts": "고정 글",
+  "hotPosts": "많이 읽은 글",
+  "tableOfContents": "목차"
+}

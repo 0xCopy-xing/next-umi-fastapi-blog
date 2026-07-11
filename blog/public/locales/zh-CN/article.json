@@ -1,0 +1,14 @@
+{
+  "title": "文章详情",
+  "label": "文章",
+  "coverAlt": "文章封面",
+  "noDesc": "这里还没有摘要",
+  "views": "阅读",
+  "comments": "评论",
+  "category": "分类",
+  "tags": "标签",
+  "relatedPosts": "相关文章",
+  "pinnedPosts": "置顶文章",
+  "hotPosts": "热门文章",
+  "tableOfContents": "目录"
+}

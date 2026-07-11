@@ -1,0 +1,18 @@
+{
+  "title": "分类管理",
+  "create": "新建分类",
+  "edit": "编辑分类",
+  "name": "名称",
+  "icon": "图标",
+  "url": "链接",
+  "mark": "标识",
+  "order": "排序",
+  "type": "类型",
+  "cate": "分类",
+  "nav": "导航",
+  "enabled": "启用",
+  "pinned": "置顶",
+  "articleCount": "文章数",
+  "saveOrder": "保存排序",
+  "cannotMovePinned": "置顶项固定在前面"
+}

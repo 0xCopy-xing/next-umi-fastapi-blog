@@ -1,0 +1,18 @@
+{
+  "title": "Categories",
+  "create": "New category",
+  "edit": "Edit category",
+  "name": "Name",
+  "icon": "Icon",
+  "url": "Link",
+  "mark": "Key",
+  "order": "Order",
+  "type": "Type",
+  "cate": "Category",
+  "nav": "Navigation",
+  "enabled": "Enabled",
+  "pinned": "Pinned",
+  "articleCount": "Articles",
+  "saveOrder": "Save order",
+  "cannotMovePinned": "Pinned items stay at the top"
+}

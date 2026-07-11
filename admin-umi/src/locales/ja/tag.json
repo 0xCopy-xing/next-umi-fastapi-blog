@@ -1,0 +1,9 @@
+{
+  "title": "タグ管理",
+  "create": "タグを作成",
+  "edit": "タグを編集",
+  "name": "名称",
+  "articleCount": "記事数",
+  "placeholder": "タグ名を入力",
+  "add": "追加"
+}

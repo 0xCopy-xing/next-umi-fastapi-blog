@@ -1,0 +1,14 @@
+{
+  "title": "記事詳細",
+  "label": "記録",
+  "coverAlt": "記事カバー",
+  "noDesc": "概要はまだありません",
+  "views": "閲覧",
+  "comments": "コメント",
+  "category": "カテゴリ",
+  "tags": "タグ",
+  "relatedPosts": "関連記事",
+  "pinnedPosts": "固定記事",
+  "hotPosts": "よく読まれている記事",
+  "tableOfContents": "目次"
+}

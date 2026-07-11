@@ -1,0 +1,11 @@
+{
+  "title": "焦茶纪念档案",
+  "subtitle": "登录管理后台",
+  "username": "用户名",
+  "password": "密码",
+  "login": "登录",
+  "loggingIn": "登录中...",
+  "loginSuccess": "登录成功",
+  "errorRequired": "请输入用户名和密码",
+  "errorAuth": "用户名或密码错误"
+}

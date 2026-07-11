@@ -1,0 +1,11 @@
+{
+  "title": "焦茶記念アーカイブ",
+  "subtitle": "管理画面にログイン",
+  "username": "ユーザー名",
+  "password": "パスワード",
+  "login": "ログイン",
+  "loggingIn": "ログイン中...",
+  "loginSuccess": "ログインしました",
+  "errorRequired": "ユーザー名とパスワードを入力してください",
+  "errorAuth": "ユーザー名またはパスワードが正しくありません"
+}

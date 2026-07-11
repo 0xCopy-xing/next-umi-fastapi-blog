@@ -1,0 +1,9 @@
+{
+  "title": "标签管理",
+  "create": "新建标签",
+  "edit": "编辑标签",
+  "name": "名称",
+  "articleCount": "文章数",
+  "placeholder": "输入标签名",
+  "add": "添加"
+}

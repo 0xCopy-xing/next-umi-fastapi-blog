@@ -1,0 +1,18 @@
+{
+  "title": "카테고리 관리",
+  "create": "새 카테고리",
+  "edit": "카테고리 편집",
+  "name": "이름",
+  "icon": "아이콘",
+  "url": "링크",
+  "mark": "식별자",
+  "order": "순서",
+  "type": "유형",
+  "cate": "카테고리",
+  "nav": "내비게이션",
+  "enabled": "활성",
+  "pinned": "고정",
+  "articleCount": "글 수",
+  "saveOrder": "순서 저장",
+  "cannotMovePinned": "고정 항목은 위에 유지됩니다"
+}

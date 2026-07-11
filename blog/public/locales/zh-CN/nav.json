@@ -1,0 +1,18 @@
+{
+  "home": "首页",
+  "articles": "文章",
+  "quick": "快讯",
+  "categories": "分类",
+  "tags": "标签",
+  "about": "关于",
+  "archive": "归档",
+  "language": "语言",
+  "theme": "主题",
+  "menu": "菜单",
+  "mainNavigation": "主导航",
+  "navigation": "导航",
+  "openMenu": "打开菜单",
+  "closeMenu": "关闭菜单",
+  "switchLanguage": "切换语言",
+  "switchTheme": "切换主题"
+}

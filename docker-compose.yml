@@ -1,0 +1,90 @@
+name: next-umi-fastapi
+
+services:
+  mysql:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${DB_NAME:-hzj_blog_v2}
+      MYSQL_USER: ${DB_USERNAME:-hzj}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-hzj_change_me}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root_change_me}
+      TZ: ${TZ:-Asia/Shanghai}
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./api-fastapi/sql/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./api-fastapi/sql/current-data.sql:/docker-entrypoint-initdb.d/02-current-data.sql:ro
+    ports:
+      - "${MYSQL_PORT:-3306}:3306"
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 20s
+
+  api:
+    build:
+      context: ./api-fastapi
+    restart: unless-stopped
+    environment:
+      APP_ENV: ${APP_ENV:-development}
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_NAME: ${DB_NAME:-hzj_blog_v2}
+      DB_USERNAME: ${DB_USERNAME:-hzj}
+      DB_PASSWORD: ${DB_PASSWORD:-hzj_change_me}
+      JWT_SECRET: ${JWT_SECRET:-docker-development-secret-change-me-1234567890}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-123456}
+      JWT_TTL_SECONDS: ${JWT_TTL_SECONDS:-604800}
+      MAX_UPLOAD_BYTES: ${MAX_UPLOAD_BYTES:-10485760}
+      MAX_FILES_PER_UPLOAD: ${MAX_FILES_PER_UPLOAD:-20}
+      BLOG_ORIGIN: ${BLOG_ORIGIN:-http://localhost:9102}
+      ADMIN_ORIGIN: ${ADMIN_ORIGIN:-http://localhost:9180}
+      TZ: ${TZ:-Asia/Shanghai}
+    ports:
+      - "${API_PORT:-9105}:9105"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:9105/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+
+  blog:
+    build:
+      context: ./blog
+      args:
+        NEXT_PUBLIC_API_ORIGIN: ${NEXT_PUBLIC_API_ORIGIN:-http://localhost:9105}
+    restart: unless-stopped
+    environment:
+      API_INTERNAL_ORIGIN: http://api:9105
+      NEXT_PUBLIC_API_ORIGIN: ${NEXT_PUBLIC_API_ORIGIN:-http://localhost:9105}
+      TZ: ${TZ:-Asia/Shanghai}
+    ports:
+      - "${BLOG_PORT:-9102}:9102"
+    depends_on:
+      api:
+        condition: service_healthy
+
+  admin:
+    build:
+      context: ./admin-umi
+      args:
+        UMI_APP_API_ORIGIN: ${UMI_APP_API_ORIGIN:-http://localhost:9105}
+        UMI_APP_BLOG_ORIGIN: ${UMI_APP_BLOG_ORIGIN:-http://localhost:9102}
+    restart: unless-stopped
+    ports:
+      - "${ADMIN_PORT:-9180}:80"
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  mysql_data:
