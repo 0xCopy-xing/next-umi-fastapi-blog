@@ -10,13 +10,9 @@ import './lib/i18n';
 import i18n from './lib/i18n';
 import './index.css';
 import './editorial.css';
-import { getConfig } from './api/config';
-import { resolveFileUrl } from './api/file';
 
-const syncBrowserBrand = (webConfig: any) => {
-  const title = webConfig?.title || 'admin';
-  const icon = resolveFileUrl(webConfig?.logo) || '/favicon.svg';
-  document.title = title;
+const syncBrowserBrand = () => {
+  document.title = i18n.t('layout:browserTitle');
 
   let link = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
   if (!link) {
@@ -24,7 +20,7 @@ const syncBrowserBrand = (webConfig: any) => {
     link.rel = 'icon';
     document.head.appendChild(link);
   }
-  link.href = icon;
+  link.href = '/favicon.svg';
 };
 
 class ErrorBoundary extends Component<{ children: ReactNode }, { error: Error | null }> {
@@ -79,17 +75,8 @@ function AdminRuntime({ children }: { children: ReactNode }) {
     antdLocaleMap[(activeI18n.resolvedLanguage || activeI18n.language) as keyof typeof antdLocaleMap] || jaJP;
 
   useEffect(() => {
-    getConfig('web')
-      .then((res: any) => syncBrowserBrand(res.data?.value || null))
-      .catch(() => syncBrowserBrand(null));
-
-    // フロントと管理画面のロゴ・タイトルを同じ設定に保つ。
-    const handleWebConfigUpdated = (event: Event) => {
-      syncBrowserBrand((event as CustomEvent).detail || null);
-    };
-    window.addEventListener('admin:web-config-updated', handleWebConfigUpdated);
-    return () => window.removeEventListener('admin:web-config-updated', handleWebConfigUpdated);
-  }, []);
+    syncBrowserBrand();
+  }, [activeI18n.resolvedLanguage]);
 
   return (
     <ErrorBoundary>

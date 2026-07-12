@@ -24,7 +24,7 @@
   "removeLink": "Remove link",
   "addLink": "Add link (up to {{count}})",
   "cropLogoTitle": "Crop site logo",
-  "cropLogoDesc": "The site logo is shared by the frontend and admin. A square crop is recommended.",
+  "cropLogoDesc": "The site logo is used for the frontend brand and favicon. The admin uses a separate icon. A square crop is recommended.",
   "cropAvatarTitle": "Crop avatar",
   "cropAvatarDesc": "The avatar is displayed as a square. Select the area to show.",
   "security": "Security",

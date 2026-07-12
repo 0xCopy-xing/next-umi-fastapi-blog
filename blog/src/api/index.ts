@@ -3,11 +3,29 @@ const SERVER_API_ORIGIN = process.env.API_INTERNAL_ORIGIN || PUBLIC_API_ORIGIN;
 const API = `${SERVER_API_ORIGIN}/api`;
 
 async function fetchAPI(path: string, options?: RequestInit) {
-  const res = await fetch(`${API}${path}`, {
-    headers: { 'Content-Type': 'application/json' },
-    ...options,
-  });
-  return res.json();
+  const url = `${API}${path}`;
+
+  try {
+    const res = await fetch(url, {
+      headers: { 'Content-Type': 'application/json' },
+      signal: AbortSignal.timeout(8_000),
+      ...options,
+    });
+
+    if (!res.ok) {
+      throw new Error(`API request failed with status ${res.status}`);
+    }
+
+    return await res.json();
+  } catch (error) {
+    // Keep server-rendered pages available while the API is starting or offline.
+    console.error(`[api] ${url}`, error);
+    return {
+      code: 503,
+      data: null,
+      message: 'API service is unavailable',
+    };
+  }
 }
 
 export default fetchAPI;

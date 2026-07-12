@@ -27,7 +27,7 @@ docker compose up -d --build
 
 首次启动会自动创建数据库结构，并导入 `api-fastapi/sql/current-data.sql` 中的公开文章、配置与引用图片。已有 Docker 数据卷不会被覆盖。
 
-生产部署前必须复制 `.env.docker.example` 为 `.env`，修改数据库密码、`JWT_SECRET`、后台初始密码和全部公网域名。完整说明见 [DOCKER_DEPLOY.md](./DOCKER_DEPLOY.md)。
+生产部署前必须复制 `.env.docker.example` 为 `.env`，修改数据库密码、`JWT_SECRET`、后台初始密码和全部公网域名。启动后使用 `docker compose ps` 检查服务状态，并访问上述健康检查地址确认 API 正常。
 
 ## 本地开发
 
@@ -75,7 +75,7 @@ cd ..\api-fastapi
 - Markdown、代码高亮、KaTeX、评论和浏览统计
 - 图片上传、裁切、文件分类与引用保护
 - Hero、横幅、个人资料、社交链接与主题配置
-- 站点 Logo 在前台、后台和 favicon 之间共享
+- 站点 Logo 用于前台品牌与前台 favicon，后台使用独立图标
 - 中文、英文、日文和韩文管理界面
 - API Token 与外部发布接口
 

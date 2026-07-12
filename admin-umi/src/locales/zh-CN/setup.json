@@ -24,7 +24,7 @@
   "removeLink": "删除链接",
   "addLink": "添加链接（最多 {{count}} 个）",
   "cropLogoTitle": "框选站点 Logo",
-  "cropLogoDesc": "站点 Logo 会同步用于前台和后台，建议框选成方形。",
+  "cropLogoDesc": "站点 Logo 用于前台品牌和前台 favicon，建议框选成方形。后台使用独立图标。",
   "cropAvatarTitle": "框选头像",
   "cropAvatarDesc": "头像为方形展示，请框选需要展示的区域。",
   "security": "安全设置",

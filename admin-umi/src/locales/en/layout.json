@@ -13,6 +13,7 @@
   "fileManagement": "Files",
   "cosineAdmin": "Kohcha Memorial Archive",
   "adminSubtitle": "Admin Console",
+  "browserTitle": "Admin · Kohcha Memorial Archive",
   "frontend": "Frontend",
   "logout": "Logout",
   "language": "Language",

@@ -24,7 +24,7 @@
   "removeLink": "링크 삭제",
   "addLink": "링크 추가 (최대 {{count}}개)",
   "cropLogoTitle": "사이트 로고 자르기",
-  "cropLogoDesc": "사이트 로고는 프런트와 관리자에서 함께 사용됩니다. 정사각형 자르기를 권장합니다.",
+  "cropLogoDesc": "사이트 로고는 프런트 브랜드와 favicon에 사용됩니다. 관리자는 별도 아이콘을 사용합니다. 정사각형 자르기를 권장합니다.",
   "cropAvatarTitle": "아바타 자르기",
   "cropAvatarDesc": "아바타는 정사각형으로 표시됩니다. 보여줄 영역을 선택하세요.",
   "security": "보안 설정",

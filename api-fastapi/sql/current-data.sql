@@ -69,7 +69,7 @@ INSERT INTO `article` (`id`, `title`, `type`, `description`, `content`, `cover`,
 ![image](/uploads/quick/1783358616537_7dfe66.jpg)
 
 😊😊这看起来太漂亮了', '', '', 2, 0, NULL, '1783358658408'),
-(18, '技术栈说明：焦茶纪念博客是怎样搭起来的', 'post', '介绍焦茶纪念博客的前台、后台、服务端、数据库与部署技术栈，以及它相比普通博客的独特设计。', '# 技术栈说明：焦茶纪念博客是怎样搭起来的
+(18, '技术栈说明：当前 Next.js、Umi 与 FastAPI 架构', 'post', '说明焦茶纪念博客当前使用的 Next.js 前台、Umi 管理后台、FastAPI 接口、MySQL 数据库与 Docker Compose 部署方式。', '# 技术栈说明：当前 Next.js、Umi 与 FastAPI 架构
 
 这套博客不是一个普通的文章列表，而是一个面向“纪念、整理、长期保存”的内容系统。它既要能安静地展示焦茶相关内容，也要方便后续维护：上传图片、写文章、做分类、调整首页、设置个人简介、发布短记录，都应该能在后台完成。
 
@@ -80,8 +80,8 @@ INSERT INTO `article` (`id`, `title`, `type`, `description`, `content`, `cover`,
 | 模块 | 技术 | 负责内容 |
 | --- | --- | --- |
 | 前台博客 | Next.js、React、CSS、GSAP/Motion、i18n | 负责访客看到的首页、文章页、分类、标签、归档、个人简介和交互体验 |
-| 后台管理 | React、Vite、Ant Design、Axios、ECharts、dnd-kit | 负责文章发布、草稿、筛选、置顶、文件管理、站点配置和数据维护 |
-| API 服务 | Spring Boot、JdbcTemplate、JWT、BCrypt、MySQL | 负责鉴权、文章接口、文件接口、配置接口、统计接口和数据持久化 |
+| 后台管理 | Umi 4、React 19、Ant Design 6、Axios、ECharts、dnd-kit | 负责文章发布、草稿、筛选、置顶、文件管理、站点配置和数据维护 |
+| API 服务 | FastAPI、Python、Uvicorn、PyMySQL、JWT、bcrypt | 负责鉴权、文章接口、文件接口、配置接口、统计接口和数据持久化 |
 | 部署运维 | Docker Compose、Nginx、PowerShell 脚本 | 负责一键启动、容器化部署、本地构建和健康检查 |
 
 这样拆分的好处是：前台可以专心做阅读体验，后台可以专心做编辑效率，服务端只处理数据和权限，部署层负责把它们稳定地拉起来。
@@ -104,7 +104,7 @@ INSERT INTO `article` (`id`, `title`, `type`, `description`, `content`, `cover`,
 
 ## 三、后台做了什么
 
-后台使用 React、Vite 和 Ant Design。它负责把内容维护做成可操作的管理系统。
+后台使用 Umi 4、React 19 和 Ant Design 6。它负责把内容维护做成可操作的管理系统，并通过 Axios 访问 FastAPI。
 
 后台主要实现了这些能力：
 
@@ -123,7 +123,7 @@ INSERT INTO `article` (`id`, `title`, `type`, `description`, `content`, `cover`,
 
 ## 四、服务端做了什么
 
-服务端使用 Spring Boot 和 MySQL，负责把前后台的数据真正保存下来。
+服务端使用 FastAPI、Python 和 MySQL，负责把前后台的数据真正保存下来。
 
 它主要处理：
 
@@ -142,14 +142,14 @@ INSERT INTO `article` (`id`, `title`, `type`, `description`, `content`, `cover`,
 项目提供两种部署方式：
 
 1. Docker Compose 一键部署：同时启动 MySQL、API、前台和后台。
-2. 手动部署：适合已经有 MySQL、Java、Node.js、Nginx 环境的服务器。
+2. 手动部署：适合已经有 MySQL、Python、Node.js、Nginx 环境的服务器。
 
 同时还保留了本地开发脚本：
 
 ```powershell
-.\\scripts\\rebuild-local.ps1 -Start
+.\\scripts\\start-dev.ps1
 .\\scripts\\health-check.ps1
-.\\scripts\\stop-local.ps1
+.\\scripts\\stop-dev.ps1
 ```
 
 这对日常维护很方便：需要改样式、改后台、改接口时，可以本地构建并做健康检查。
